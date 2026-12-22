@@ -38,9 +38,6 @@ for arch in "${ARCHS[@]}"; do
   lipo "$WORK/FocusDesk" -verify_arch "$arch"
 done
 bash script/assemble.sh "$WORK/FocusDesk" "$bin/FocusDesk_FocusDesk.bundle" "$APP" "$IDENTITY"
-for file in Sources/FocusDesk/Translations/*.json; do
-  cmp "$file" "$APP/Contents/Resources/FocusDesk_FocusDesk.bundle/Contents/Resources/Translations/${file##*/}"
-done
 if [[ -n "${NOTARY_PROFILE:-}" ]]; then
   ditto -c -k --keepParent "$APP" submission.zip
   xcrun notarytool submit submission.zip --keychain-profile "$NOTARY_PROFILE" --wait
@@ -51,6 +48,7 @@ ZIP="FocusDesk-$VERSION-$PLATFORM.zip"
 ditto -c -k --keepParent "$APP" "$ZIP"
 ditto -x -k "$ZIP" extracted
 codesign --verify --strict --all-architectures extracted/FocusDesk.app
+swift script/VerifyTranslations.swift "$WORK/extracted/FocusDesk.app/Contents/Resources/FocusDesk_FocusDesk.bundle" Sources/FocusDesk/Translations/*.json
 shasum -a 256 "$ZIP" > "$ZIP.sha256"
 mkdir -p "$OUT"
 mv "$ZIP" "$ZIP.sha256" "$OUT/"
