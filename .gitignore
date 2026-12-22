@@ -1,0 +1,15 @@
+.build/
+dist/
+.DS_Store
+.swiftpm/
+.codegraph/
+.codex/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+.env
+.env.*
+*.p12
+*.p8
+*.mobileprovision
+*.provisionprofile

@@ -1,0 +1,84 @@
+<p align="center"><img src="docs/images/icon.png" alt="" width="100"></p>
+
+# FocusDesk
+
+**Plan projects in a native macOS outline.** Turn a task into a checklist, drop a design file onto the step that needs it, and move the whole branch when plans change. Your library stays on your Mac.
+
+macOS 14+ · SwiftUI · No account required · Works offline · Eight languages
+
+**English** · [简体中文](README.zh-CN.md) · [Get started](#get-started) · [Changes](CHANGELOG.md) · [Contribute](CONTRIBUTING.md)
+
+**[Download v0.9.0-beta](https://github.com/haarlike/FocusDesk/releases/tag/v0.9.0-beta)** · [Install and verify](docs/install.md) · [Data and recovery](docs/data.md) · [MIT license](LICENSE)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/main-dark.png">
+  <img src="docs/images/main-light.png" alt="FocusDesk with a project tree, nested tasks, completion counts and filters">
+</picture>
+
+## Work in one outline
+
+- **See the whole project.** Select a folder to include everything beneath it. Collapse finished branches or use tags to find related work across projects.
+- **Stay on the keyboard.** Edit inline with Return. Add a sibling with Shift–Return and indent with Tab. Drag a branch to move its subtasks together.
+- **Keep context nearby.** Paste a screenshot, drop a file or write a Markdown note. Select a task to reveal its details. Press Space to preview its first attachment.
+- **Recover earlier work.** Browse local snapshots, recover a task as a copy or move the library to another Mac with a complete ZIP.
+
+![Working with tasks in FocusDesk](docs/images/workflow.gif)
+
+## Get started
+
+**Download for Mac.** Choose `FocusDesk-0.9.0-beta-universal.zip` and the matching `.sha256` file from the [beta release](https://github.com/haarlike/FocusDesk/releases/tag/v0.9.0-beta). [Verify the download](docs/install.md), quit the previous copy, unzip it and move FocusDesk.app to Applications. This universal build is ad hoc signed and has no Apple notarization. macOS may block the downloaded app. Back up any existing library before trying a beta.
+
+**Building from source?** FocusDesk requires macOS 14 or later. We recommend Xcode 16 or newer. Save your edits first. The script closes the development copy in the same checkout. To try the demo from a fresh checkout, run the following commands.
+
+```sh
+git clone https://github.com/haarlike/FocusDesk.git
+cd FocusDesk
+./script/build_and_run.sh --demo
+```
+
+**Switch to English** before adding the example. Open the top-right **…** menu, choose **语言** at the bottom, then **English**. The default is Simplified Chinese. You can also choose Traditional Chinese, Japanese, Korean, French, German, Spanish or the system language.
+
+Choose **Add sample project**. Expand **Product design** and select **Review the onboarding experience** to read its note. Drag **Write release notes** onto the center of **Record a product demo** to make it a subtask. Press ⌘Z to undo the move.
+
+Demo mode uses a temporary library. Appearance and language preferences can carry over. For everyday use, run `./script/build_and_run.sh` to open `dist/FocusDesk.app`. Adding the example to a regular library is an undoable edit.
+
+### Make it yours
+
+- **Folder colors.** Right-click a project or folder and choose **Folder color**. Choose **Default** on a subfolder to follow its parent’s color again.
+- **Tags.** Right-click a sidebar tag and choose **Tag color**. Each dot and name previews a color. A checkmark identifies the current choice. Drag tags to reorder them.
+- **Appearance.** Settings and Language are at the bottom of the **…** menu. Press ⌘, to adjust the accent color, font size, row spacing and strikethrough for completed tasks.
+
+### First project
+
+1. Press **⇧⌘N**, name your project and press Return.
+2. Press **⌘N** to add a task. Type a title and press Return to save.
+3. With the task selected, press **⇧Return** and add another. With the second task selected, press **Tab** to nest it under the first.
+4. Select the parent to attach a file. Click the disclosure arrow to fold the branch.
+
+| Action | Shortcut |
+| --- | --- |
+| Switch project or tag | ⌘K |
+| Find here / search all active projects | ⌘F / ⇧⌘F |
+| Edit / save / cancel | Return / Return / Esc |
+| Add sibling / child while selected | ⇧Return / ⇧⌘Return |
+| Insert line break while editing | ⇧Return |
+| Indent / outdent | Tab / ⇧Tab |
+| Toggle completion / flag | ⌘Return / ⇧⌘L |
+| Undo / redo | ⌘Z / ⇧⌘Z |
+| Settings / Data & Backups | ⌘, / ⇧⌘, |
+
+## Your data
+
+The library lives in `~/Library/Application Support/FocusDesk/`. Automatic backups default to the same disk. Save edits and export a complete ZIP to a separate drive before moving Macs or testing a new beta. **Backups and exports are unencrypted.** JSON alone contains references to attachments. A full restore replaces the current library.
+
+[Backup and privacy guide](docs/data.md) · [Reporting a security issue](SECURITY.md)
+
+## Development
+
+The Swift package has no third-party dependencies. Run `swift test` for the test suite and `swift build -c release` for an optimized executable. Use the packaging script to include the icon, app metadata and translations.
+
+[Architecture](docs/architecture.md) · [Contribution guide](CONTRIBUTING.md) · [Maintainer checklist](docs/maintenance.md) · [MIT License](LICENSE)
+
+### Roadmap
+
+The beta prioritizes reliable outline editing, recovery and accessibility. Next areas for feedback include large libraries, keyboard navigation and translations. Please use fictional projects in screenshots and [bug reports](https://github.com/haarlike/FocusDesk/issues/new/choose).
