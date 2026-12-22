@@ -26,9 +26,23 @@ macOS 14+ · SwiftUI · No account required · Works offline · Eight languages
 
 ## Get started
 
-**Download for Mac.** Choose `FocusDesk-0.9.0-beta-universal.zip` and the matching `.sha256` file from the [beta release](https://github.com/haarlike/FocusDesk/releases/tag/v0.9.0-beta). [Verify the download](docs/install.md), quit the previous copy, unzip it and move FocusDesk.app to Applications. This universal build is ad hoc signed and has no Apple notarization. macOS may block the downloaded app. Back up any existing library before trying a beta.
+**Download for Mac.** Get `FocusDesk-0.9.0-beta-universal.zip` and its matching `.sha256` file from the [GitHub release](https://github.com/haarlike/FocusDesk/releases/tag/v0.9.0-beta). [Verify the ZIP](docs/install.md) before opening it. Back up any existing library, quit FocusDesk, unzip the archive and move `FocusDesk.app` to **Applications**.
 
-**Building from source?** FocusDesk requires macOS 14 or later. We recommend Xcode 16 or newer. Save your edits first. The script closes the development copy in the same checkout. To try the demo from a fresh checkout, run the following commands.
+### If macOS blocks FocusDesk
+
+This beta is ad hoc signed and has not been notarized by Apple. If macOS says it cannot verify the developer or check FocusDesk for malicious software, proceed only if you trust the source and the checksum returned `OK`.
+
+1. Open **Applications** and double-click **FocusDesk**. Dismiss the warning without moving the app to the Trash.
+2. Open **Apple menu → System Settings → Privacy & Security**. Scroll down to **Security**.
+3. Find the message about **FocusDesk**, click **Open Anyway**, then confirm **Open**. Authenticate if prompted.
+
+If **Open Anyway** is missing, try opening FocusDesk again and return to **Privacy & Security**. On a managed Mac, contact your administrator if the option is unavailable.
+
+**Stop if the checksum fails or macOS says the app is damaged or will harm your Mac.** Discard that copy and download it again from the release page. Keep Gatekeeper enabled. [Apple’s guide to opening apps safely](https://support.apple.com/en-us/102445).
+
+### Build from source
+
+FocusDesk requires macOS 14 or later. We recommend Xcode 16 or newer. Save your edits first. The script closes the development copy in the same checkout. To try the demo from a fresh checkout, run the following commands.
 
 ```sh
 git clone https://github.com/haarlike/FocusDesk.git

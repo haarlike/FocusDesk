@@ -26,9 +26,23 @@ macOS 14 及以上 · SwiftUI · 无需账号 · 离线可用 · 八种界面语
 
 ## 快速开始
 
-**下载安装**　在发布页下载 `FocusDesk-0.9.0-beta-universal.zip` 和对应的 `.sha256` 文件，按[安装说明](docs/install.md)核对 ZIP 和校验值。退出旧版，解压并把 FocusDesk.app 放进“应用程序”。通用版使用临时签名，尚未经过 Apple 公证，macOS 可能会阻止打开。首次试用前请先备份现有资料库。
+**下载安装**　在 [GitHub 发布页](https://github.com/haarlike/FocusDesk/releases/tag/v0.9.0-beta)下载 `FocusDesk-0.9.0-beta-universal.zip` 和对应的 `.sha256` 文件，先按[安装说明](docs/install.md)校验 ZIP。已有资料库的用户请先备份并退出旧版，再解压并将 `FocusDesk.app` 拖到“应用程序”文件夹。
 
-**从源码试用**　需要 macOS 14 或更高版本，建议使用 Xcode 16 或更新版本。首次下载源码时可运行以下命令。脚本会关闭同目录下正在运行的开发副本，请先保存编辑。
+### 如果 macOS 阻止打开 FocusDesk
+
+这个测试版使用临时签名，尚未经过 Apple 公证。如果 macOS 提示无法验证开发者身份，或无法检查 FocusDesk 是否包含恶意软件，请先确认下载来源可信，且校验结果为 `OK`，再按以下步骤操作。
+
+1. 在“应用程序”中双击 **FocusDesk**。关闭警告窗口，保留应用。
+2. 打开 **苹果菜单 → 系统设置 → 隐私与安全性**，向下滚动到“安全性”区域。
+3. 找到提到 **FocusDesk** 的拦截提示，点击 **“仍要打开”**，再确认 **“打开”**。如有提示，请完成身份验证。
+
+如果没有看到“仍要打开”，请再次双击 FocusDesk，然后回到“隐私与安全性”查看。如果 Mac 由公司或学校管理，且该选项不可用，请联系管理员。
+
+**如果校验失败，或 macOS 提示应用“已损坏”或“将损坏你的电脑”，请停止操作。** 删除这份副本，重新从发布页下载。请保持系统安全防护开启。详见 [Apple 官方安全打开应用指南](https://support.apple.com/zh-cn/102445)。
+
+### 从源码试用
+
+需要 macOS 14 或更高版本，建议使用 Xcode 16 或更新版本。首次下载源码时可运行以下命令。脚本会关闭同目录下正在运行的开发副本，请先保存编辑。
 
 ```sh
 git clone https://github.com/haarlike/FocusDesk.git
