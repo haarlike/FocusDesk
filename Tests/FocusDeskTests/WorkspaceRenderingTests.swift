@@ -96,6 +96,18 @@ final class WorkspaceRenderingTests: XCTestCase {
         let png = try XCTUnwrap(bitmap.representation(using: .png, properties: [:]))
         try png.write(to: URL(filePath: destination).appending(path: label + ".png"))
       }
+      if name == "welcome" {
+        let desk = try XCTUnwrap(mounted)
+        desk.addSampleProject()
+        try await frame("sample")
+        let focus = try XCTUnwrap(store.data.action(desk.selectedTask))
+        XCTAssertTrue(focus.flag)
+        XCTAssertTrue(focus.note.contains("⌘A"))
+        XCTAssertEqual(desk.selection, .project(try XCTUnwrap(store.data.projects.first?.id)))
+        XCTAssertEqual(desk.orderedIDs.count, 7)
+        desk.addSampleProject()
+        XCTAssertEqual(store.data.actions.count, 7)
+      }
       if name == "large" {
         let desk = try XCTUnwrap(mounted)
         XCTAssertEqual(desk.orderedIDs.count, 10007)
@@ -121,14 +133,14 @@ final class WorkspaceRenderingTests: XCTestCase {
         desk.create(forceSibling: true)
         XCTAssertFalse(desk.commandsAvailable)
         XCTAssertEqual(desk.insertAfter, task.id)
-        desk.draft?.title = "Refine the welcome screen"
+        desk.draft?.title = "Add a keyboard regression test"
         try await frame("editor")
         XCTAssertTrue(desk.finish())
         XCTAssertTrue(desk.commandsAvailable)
         XCTAssertEqual(store.data.actions.count, 8)
         XCTAssertEqual(
           desk.orderedIDs[4],
-          store.data.actions.first { $0.title == "Refine the welcome screen" }?.id)
+          store.data.actions.first { $0.title == "Add a keyboard regression test" }?.id)
         store.replay(redo: false)
         desk.selectedTask = nil
         try await frame("reset")
@@ -149,6 +161,7 @@ final class WorkspaceRenderingTests: XCTestCase {
         let imported = try await store.prepare(.file(file))
         desk.receive(imported, to: source.id)
         XCTAssertEqual(store.data.action(source.id)?.attachments, [imported])
+        desk.selectedTask = source.id
         try await frame("attached")
         store.replay(redo: false)
         XCTAssertTrue(store.data.action(source.id)?.attachments?.isEmpty ?? true)
@@ -181,6 +194,7 @@ final class WorkspaceRenderingTests: XCTestCase {
         try png.write(to: URL(filePath: destination).appending(path: name + ".png"))
       }
     }
+    try await render("welcome", library: Library(version: 2), state: WorkspaceState())
     let normal = WorkspaceState(selection: .project(root))
     let detail = WorkspaceState(selection: .project(root), selected: task.id)
     try await render("main-light", library: example, state: detail)
@@ -196,7 +210,14 @@ final class WorkspaceRenderingTests: XCTestCase {
     try await render("complete", library: done, state: normal)
     for language in AppLanguage.allCases where language != .system {
       Localization.shared.language = language
-      try await render(language.rawValue, library: example, state: normal, width: 760)
+      var localized = Library(version: 2)
+      let project = try XCTUnwrap(localized.addExample())
+      let focus = try XCTUnwrap(localized.actions.first(where: { $0.flag }))
+      XCTAssertTrue(focus.note.contains("⌘A"))
+      let state = WorkspaceState(selection: .project(project), selected: focus.id)
+      try await render(language.rawValue, library: localized, state: state, width: 760)
+      try await render(
+        language.rawValue + "-dark", library: localized, state: state, dark: true, width: 760)
     }
     var large = example
     large.actions += (0..<10000).map { Action(title: "Item \($0)", project: root) }

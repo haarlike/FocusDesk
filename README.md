@@ -2,13 +2,17 @@
 
 # FocusDesk
 
-**Plan projects in a native macOS outline.** Turn a task into a checklist, drop a design file onto the step that needs it, and move the whole branch when plans change. Your library stays on your Mac.
+**Pick up any project right where you left off.**
+
+FocusDesk is a native Mac app for solo developers and freelancers. Keep a bug report, screenshots and test checklist on the same task. Come back days later, select the task and see what to try next. Everything stays on your Mac.
 
 macOS 14+ · SwiftUI · No account required · Works offline · Eight languages
 
 **English** · [简体中文](README.zh-CN.md) · [Get started](#get-started) · [Changes](CHANGELOG.md) · [Contribute](CONTRIBUTING.md)
 
-**[Download v0.9.0-beta](https://github.com/haarlike/FocusDesk/releases/tag/v0.9.0-beta)** · [Install and verify](docs/install.md) · [Data and recovery](docs/data.md) · [MIT license](LICENSE)
+**[Download for Mac · v0.9.1-beta (ZIP)](https://github.com/haarlike/FocusDesk/releases/download/v0.9.1-beta/FocusDesk-0.9.1-beta-universal.zip)** · [SHA-256 file](https://github.com/haarlike/FocusDesk/releases/download/v0.9.1-beta/FocusDesk-0.9.1-beta-universal.zip.sha256) · [Release notes](https://github.com/haarlike/FocusDesk/releases/tag/v0.9.1-beta)
+
+Apple silicon and Intel. This beta is not notarized by Apple. [Verify and install](#get-started) · [Blocked on first launch?](#if-macos-blocks-focusdesk)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/main-dark.png">
@@ -22,11 +26,19 @@ macOS 14+ · SwiftUI · No account required · Works offline · Eight languages
 - **Keep context nearby.** Paste a screenshot, drop a file or write a Markdown note. Select a task to reveal its details. Press Space to preview its first attachment.
 - **Recover earlier work.** Browse local snapshots, recover a task as a copy or move the library to another Mac with a complete ZIP.
 
-![Working with tasks in FocusDesk](docs/images/workflow.gif)
+### Watch a bug fix take shape in 24 seconds
+
+Read the reproduction steps, add a regression test, nest the release notes, attach a Markdown file and filter by flag.
+
+![Organizing a FocusDesk patch from bug report to release checklist](docs/images/workflow.gif)
 
 ## Get started
 
-**Download for Mac.** Get `FocusDesk-0.9.0-beta-universal.zip` and its matching `.sha256` file from the [GitHub release](https://github.com/haarlike/FocusDesk/releases/tag/v0.9.0-beta). [Verify the ZIP](docs/install.md) before opening it. Back up any existing library, quit FocusDesk, unzip the archive and move `FocusDesk.app` to **Applications**.
+1. Save the [Mac ZIP](https://github.com/haarlike/FocusDesk/releases/download/v0.9.1-beta/FocusDesk-0.9.1-beta-universal.zip) and [checksum](https://github.com/haarlike/FocusDesk/releases/download/v0.9.1-beta/FocusDesk-0.9.1-beta-universal.zip.sha256) in the same folder. Open Terminal there and run `shasum -a 256 -c FocusDesk-0.9.1-beta-universal.zip.sha256`. Check for `OK`. [Verification details](docs/install.md#check-a-zip--校验安装包)
+2. If upgrading, export a complete library ZIP and quit the old app first. Unzip the download, drag **FocusDesk.app** to **Applications** and open it.
+3. In an empty library, choose **Add sample project**. Read the selected task’s note, then drag **Write release notes** onto the center of **Publish the patch**. Press ⌘Z to undo the move and again to remove the sample.
+
+FocusDesk follows your Mac’s preferred languages unless you saved a choice. If none match, it uses English. Change it under **… → Language**. Existing project text stays as written.
 
 ### If macOS blocks FocusDesk
 
@@ -50,9 +62,7 @@ cd FocusDesk
 ./script/build_and_run.sh --demo
 ```
 
-**Switch to English** before adding the example. Open the top-right **…** menu, choose **语言** at the bottom, then **English**. The default is Simplified Chinese. You can also choose Traditional Chinese, Japanese, Korean, French, German, Spanish or the system language.
-
-Choose **Add sample project**. Expand **Product design** and select **Review the onboarding experience** to read its note. Drag **Write release notes** onto the center of **Record a product demo** to make it a subtask. Press ⌘Z to undo the move.
+[Data and recovery](docs/data.md) · [MIT license](LICENSE)
 
 Demo mode uses a temporary library. Appearance and language preferences can carry over. For everyday use, run `./script/build_and_run.sh` to open `dist/FocusDesk.app`. Adding the example to a regular library is an undoable edit.
 

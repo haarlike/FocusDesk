@@ -172,7 +172,7 @@ struct BackupView: View {
                   Date.FormatStyle(date: .numeric, time: .shortened).locale(Localization.locale))
             } ?? tr("暂无备份"))
           Spacer()
-          Text(ByteCountFormatter.string(fromByteCount: model.bytes, countStyle: .file))
+          Text(Localization.fileSize(model.bytes))
             .foregroundStyle(.secondary)
           Button(tr("打开目录")) { NSWorkspace.shared.open(model.engine.root) }.disabled(
             model.records.isEmpty)

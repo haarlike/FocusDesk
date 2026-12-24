@@ -162,7 +162,7 @@ struct Preferences: View {
           if let report {
             Text(
               tr("{0} 个附件 · ", "\(report.count)")
-                + ByteCountFormatter.string(fromByteCount: report.bytes, countStyle: .file))
+                + Localization.fileSize(report.bytes))
             Text(
               report.issues.isEmpty
                 ? tr("未发现缺失或未引用的附件")

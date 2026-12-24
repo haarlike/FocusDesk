@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.9.1-beta](https://github.com/haarlike/FocusDesk/releases/tag/v0.9.1-beta)
+
+- Follow macOS language preferences when no language is saved. Existing choices and project text are preserved.
+- Start with a real bug-fix workflow in an empty library. The sample opens on the reproduction steps and can be undone in one step.
+- Display file sizes in the selected interface language.
+- Add a captioned 24-second walkthrough and direct links to the universal ZIP and checksum.
+
 ## [0.9.0-beta](https://github.com/haarlike/FocusDesk/releases/tag/v0.9.0-beta)
 
 First public beta for macOS 14 and later.

@@ -2,13 +2,17 @@
 
 # FocusDesk
 
-**用一棵任务树管理 Mac 上的个人项目。** 把大任务拆成小步骤，把设计稿拖到对应的任务上。计划有变时，拖动父任务就能一起移动整组子任务。项目、备注和附件都留在本机。
+**切回一个项目，就知道下一步做什么。**
+
+FocusDesk 是为独立开发者和自由职业者设计的 Mac 项目管理工具。把问题截图、复现步骤和测试清单放在同一条任务下。隔几天再打开项目，选中任务就能接着做。所有资料都保存在本机。
 
 macOS 14 及以上 · SwiftUI · 无需账号 · 离线可用 · 八种界面语言
 
 [English](README.md) · **简体中文** · [使用手册](docs/guide.zh-CN.md) · [更新记录](CHANGELOG.md) · [参与开发](CONTRIBUTING.md)
 
-**[下载 v0.9.0-beta](https://github.com/haarlike/FocusDesk/releases/tag/v0.9.0-beta)** · [安装与校验](docs/install.md) · [数据与恢复](docs/guide.zh-CN.md#数据与备份) · [MIT 许可](LICENSE)
+**[下载 Mac 版 · v0.9.1-beta（ZIP）](https://github.com/haarlike/FocusDesk/releases/download/v0.9.1-beta/FocusDesk-0.9.1-beta-universal.zip)** · [SHA-256 校验文件](https://github.com/haarlike/FocusDesk/releases/download/v0.9.1-beta/FocusDesk-0.9.1-beta-universal.zip.sha256) · [发布说明](https://github.com/haarlike/FocusDesk/releases/tag/v0.9.1-beta)
+
+支持 Apple 芯片和 Intel。此测试版未经 Apple 公证，请先[校验并安装](#快速开始)。[首次打开被拦截？](#如果-macos-阻止打开-focusdesk)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/main-dark.png">
@@ -22,11 +26,19 @@ macOS 14 及以上 · SwiftUI · 无需账号 · 离线可用 · 八种界面语
 - **资料随任务走**　粘贴截图、拖入文件或写 Markdown 备注。选中任务查看详情，空格预览第一个附件。
 - **找回历史版本**　从本机快照找回单条任务，或用完整 ZIP 把资料迁到另一台 Mac。
 
-![FocusDesk 任务操作演示](docs/images/workflow.gif)
+### 24 秒演示 · 从复现问题到准备发布
+
+查看复现步骤，新增测试任务，把版本说明拖成子任务，附上 Markdown 文件，最后筛出已标记的工作。
+
+![FocusDesk 修复版的任务拆解与附件操作](docs/images/workflow.gif)
 
 ## 快速开始
 
-**下载安装**　在 [GitHub 发布页](https://github.com/haarlike/FocusDesk/releases/tag/v0.9.0-beta)下载 `FocusDesk-0.9.0-beta-universal.zip` 和对应的 `.sha256` 文件，先按[安装说明](docs/install.md)校验 ZIP。已有资料库的用户请先备份并退出旧版，再解压并将 `FocusDesk.app` 拖到“应用程序”文件夹。
+1. 将 [Mac 安装包](https://github.com/haarlike/FocusDesk/releases/download/v0.9.1-beta/FocusDesk-0.9.1-beta-universal.zip) 和 [校验文件](https://github.com/haarlike/FocusDesk/releases/download/v0.9.1-beta/FocusDesk-0.9.1-beta-universal.zip.sha256) 保存到同一文件夹。在该文件夹打开终端，运行 `shasum -a 256 -c FocusDesk-0.9.1-beta-universal.zip.sha256`，确认结果为 `OK`。[校验说明](docs/install.md#check-a-zip--校验安装包)
+2. 升级前先导出完整的资料库 ZIP 并退出旧版。解压安装包，将 **FocusDesk.app** 拖入“应用程序”，双击打开。
+3. 在空资料库选择 **添加示例项目**。阅读选中任务的备注，将“撰写版本说明”拖到“发布修复版”中央。按 ⌘Z 撤销拖动，再按一次可撤销添加示例。
+
+未手动选择过语言时，应用跟随 macOS 的首选语言，匹配不到时使用英语。已有语言选择会保留。可在右上角 **… → 语言** 更改，已有项目内容保持原文。
 
 ### 如果 macOS 阻止打开 FocusDesk
 
@@ -50,7 +62,7 @@ cd FocusDesk
 ./script/build_and_run.sh --demo
 ```
 
-欢迎页选择“添加示例项目”，展开“产品设计”，选中“检查首次使用体验”查看备注。把“撰写版本说明”拖到“录制产品演示”中央，松手后它就成了子任务。按 ⌘Z 可撤销这一步。
+[数据与恢复](docs/guide.zh-CN.md#数据与备份) · [MIT 许可](LICENSE)
 
 演示库与正式资料库分开，外观和语言等偏好可能共用。日常使用时运行 `./script/build_and_run.sh`，应用生成在 `dist/FocusDesk.app`。在正式库添加示例也会写入真实数据，可以撤销。
 

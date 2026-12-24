@@ -44,20 +44,23 @@ enum AppLanguage: String, CaseIterable, Identifiable {
 @Observable final class Localization {
   static let shared = Localization()
   private static let preference = "interfaceLanguage"
-  static var stored: AppLanguage {
-    AppLanguage(rawValue: UserDefaults.standard.string(forKey: preference) ?? "") ?? .simplified
+  static func preferredLanguage(in defaults: UserDefaults) -> AppLanguage {
+    AppLanguage(rawValue: defaults.string(forKey: preference) ?? "") ?? .system
   }
-  var language = Localization.stored {
+  var language = Localization.preferredLanguage(in: .standard) {
     didSet { UserDefaults.standard.set(language.rawValue, forKey: Self.preference) }
   }
   static var current: AppLanguage {
     // Backup workers only access the thread-safe preferences store.
-    (Thread.isMainThread ? shared.language : stored).resolved
+    (Thread.isMainThread ? shared.language : preferredLanguage(in: .standard)).resolved
   }
   static var listSeparator: String {
     [.simplified, .traditional, .japanese].contains(current) ? "、" : ", "
   }
   static var locale: Locale { Locale(identifier: current.rawValue) }
+  static func fileSize(_ bytes: Int64) -> String {
+    bytes.formatted(.byteCount(style: .file).locale(locale))
+  }
   static let tables: [String: [String: String]] = {
     var result = [String: [String: String]]()
     for language in AppLanguage.allCases where language != .system && language != .simplified {

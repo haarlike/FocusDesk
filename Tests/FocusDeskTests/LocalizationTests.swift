@@ -3,6 +3,18 @@ import XCTest
 @testable import FocusDesk
 
 final class LocalizationTests: XCTestCase {
+  func testFirstLaunchAndSavedLanguages() throws {
+    let suite = UUID().uuidString
+    let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+    defer { defaults.removePersistentDomain(forName: suite) }
+    XCTAssertEqual(Localization.preferredLanguage(in: defaults), .system)
+    XCTAssertNil(defaults.string(forKey: "interfaceLanguage"))
+    for language in AppLanguage.allCases {
+      defaults.set(language.rawValue, forKey: "interfaceLanguage")
+      XCTAssertEqual(Localization.preferredLanguage(in: defaults), language)
+    }
+  }
+
   func testLanguageMatching() {
     XCTAssertEqual(AppLanguage.match(["zh-TW"]), .traditional)
     XCTAssertEqual(AppLanguage.match(["zh-HK"]), .traditional)

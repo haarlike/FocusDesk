@@ -173,9 +173,7 @@ struct AttachmentManager: View {
         Button(tr("全选")) { selected = Set(visible.map(\.id)) }
         Text(
           tr("已选 {0} 项 · ", "\(selected.count)")
-            + ByteCountFormatter.string(
-              fromByteCount: Int64(selected.reduce(0) { $0 + sizes[$1, default: 0] }),
-              countStyle: .file)
+            + Localization.fileSize(Int64(selected.reduce(0) { $0 + sizes[$1, default: 0] }))
         ).foregroundStyle(.secondary)
         Spacer()
         Button(tr("另存为…")) { export(selected) }.disabled(selected.isEmpty)
@@ -311,16 +309,17 @@ struct AttachmentManager: View {
 
 struct FileSize: View {
   let url: URL
-  @State private var label = ""
+  @State private var size: Int?
+  @State private var missing = false
   var body: some View {
-    Text(label).font(.caption).foregroundStyle(.secondary)
-      .task(id: url) {
-        if let bytes = try? url.resourceValues(forKeys: [.fileSizeKey]).fileSize {
-          label = ByteCountFormatter.string(fromByteCount: Int64(bytes), countStyle: .file)
-        } else {
-          label = tr("文件缺失")
-        }
-      }
+    Text(size.map { Localization.fileSize(Int64($0)) } ?? (missing ? tr("文件缺失") : "")).font(
+      .caption
+    )
+    .foregroundStyle(.secondary)
+    .task(id: url) {
+      size = try? url.resourceValues(forKeys: [.fileSizeKey]).fileSize
+      missing = size == nil
+    }
   }
 }
 

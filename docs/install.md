@@ -26,7 +26,7 @@ Use a build you trust. A local release build writes a ZIP and a matching checksu
 只使用可信来源的构建。本地打包输出到 `dist/release/`。将 ZIP 和对应的校验文件放在同一目录，在该目录运行以下命令，文件名按实际版本和架构替换。
 
 ```sh
-shasum -a 256 -c FocusDesk-0.9.0-beta-universal.zip.sha256
+shasum -a 256 -c FocusDesk-0.9.1-beta-universal.zip.sha256
 ```
 
 Expect `OK`. A checksum detects changes relative to the checksum file. It cannot establish who built the app. On mismatch, discard the download. After verification, quit FocusDesk, unzip the archive and move FocusDesk.app to Applications. Before upgrading, export a complete ZIP of your **data** separately.
