@@ -23,7 +23,8 @@ final class LibraryTests: XCTestCase {
     let migrated = Store(url: url).data
     XCTAssertEqual(migrated.path(p.id), "工作 / 项目")
     XCTAssertEqual(migrated.tasks(.project(p.id), .done), [t])
-    XCTAssertEqual(migrated.project(migrated.actions.last?.project)?.name, "未归类")
+    XCTAssertEqual(migrated.project(migrated.actions.last?.project)?.name, tr("未归类"))
+    XCTAssertEqual(migrated.actions.last?.title, "未归类")
     XCTAssertEqual(Store(url: url).data, migrated)
     let files = try FileManager.default.contentsOfDirectory(
       at: root, includingPropertiesForKeys: nil)

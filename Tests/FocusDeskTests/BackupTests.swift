@@ -208,7 +208,7 @@ extension BackupTests {
     XCTAssertEqual(Array(merged.actions.prefix(data.actions.count)), data.actions)
     XCTAssertEqual(merged.actions.last?.parent, merged.actions[2].id)
     XCTAssertNotEqual(merged.actions.last?.project, id)
-    XCTAssertEqual(merged.projects.last?.name, "PC端（导入）")
+    XCTAssertEqual(merged.projects.last?.name, "PC端" + tr("（导入）"))
     let file = try XCTUnwrap(merged.actions[2].attachments?.first)
     XCTAssertEqual(try Data(contentsOf: file.location(in: target.home)), Data("sample".utf8))
     XCTAssertNoThrow(try merged.checkedFiles())
