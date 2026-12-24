@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.000
+Select a task with a checklist.
+
+00:00:03.000 --> 00:00:06.000
+Shift + Return adds a sibling after the branch.
+
+00:00:06.000 --> 00:00:09.000
+Drag the release notes onto the patch task.
+
+00:00:09.000 --> 00:00:12.000
+Release to nest the notes under the patch.
+
+00:00:12.000 --> 00:00:15.000
+Shift + Tab moves the notes back up.

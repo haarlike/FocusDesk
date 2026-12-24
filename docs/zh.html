@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FocusDesk — Mac 本地项目管理工具</title>
+<meta name="description" content="把任务、备注和文件放在一起。为 Mac 打造，免费开源，离线可用。">
+<meta property="og:title" content="FocusDesk — Mac 本地项目管理工具">
+<meta property="og:description" content="把任务、备注和文件放在一起。为 Mac 打造，免费开源，离线可用。">
+<meta property="og:image" content="https://haarlike.github.io/FocusDesk/assets/social.jpg">
+<meta property="og:url" content="https://haarlike.github.io/FocusDesk/zh.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="https://haarlike.github.io/FocusDesk/">
+<link rel="alternate" hreflang="zh-CN" href="https://haarlike.github.io/FocusDesk/zh.html">
+<link rel="icon" href="images/icon.png">
+<link rel="stylesheet" href="site.css">
+<script defer src="site.js"></script>
+</head>
+<body id="top">
+<header><nav><a class="brand" href="#top"><img width="36" height="36" src="images/icon.png" alt="">FocusDesk</a><a href="#demos">演示</a><a href="#faq">常见问题</a><a href="https://github.com/haarlike/FocusDesk">GitHub ↗</a><a class="lang" href="./" lang="en">English</a>
+<button id="theme" aria-label="深色模式" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 13.4A9.8 9.8 0 0 1 10.6 2.3a9.7 9.7 0 1 0 11 11.1Z"/></svg><span aria-hidden="true">☀</span></button>
+</nav></header>
+<main>
+<section class="hero">
+<h1>切回一个项目，<br><em>就知道下一步做什么。</em></h1>
+<p>把任务、备注和文件放在一起。<br>为 Mac 打造，免费开源，离线可用。</p>
+<div class="actions"><a class="primary" href="https://github.com/haarlike/FocusDesk/releases/download/v0.9.1-beta/FocusDesk-0.9.1-beta-universal.zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.3.7c0 2.6-2.2 5.4-5.2 5.2-.2-2.4 2.2-5 5.2-5.2ZM21 8.2c-3.8 2.2-3.4 7.3.6 9-1.2 3.3-3.1 6.1-5.1 6.1-1.5 0-2.2-1-4.2-1-1.9 0-2.9 1-4.2 1-2.8 0-6-6-6-10.5 0-4 2.5-6.6 5.7-6.6 1.8 0 3.3 1.1 4.6 1.1 1.3 0 3.2-1.2 5-1.2 1.3 0 2.7.6 3.6 2.1Z"/></svg>下载 Mac 版</a><a href="https://github.com/haarlike/FocusDesk"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .7A11.5 11.5 0 0 0 8.4 23c.6.1.8-.2.8-.6v-2.1c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.7.4-1.2.7-1.5-2.5-.3-5.2-1.3-5.2-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.5.2 2.7.1 3 .8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.2 5.7.4.4.8 1.1.8 2.1v3.1c0 .4.2.7.8.6A11.5 11.5 0 0 0 12 .7Z"/></svg>查看 GitHub</a></div>
+<small>v0.9.1-beta · macOS 14+ · Apple silicon &amp; Intel · <a href="#install">安装说明</a></small>
+<figure><figcaption><i></i><i></i><i></i>FocusDesk</figcaption>
+<img id="workspace" src="assets/cn.png" data-dark="assets/cn-dark.png" width="2000" height="1340" alt="项目树和选中任务的复现步骤及测试清单"></figure>
+</section>
+<section id="demos"><h2>看看实际操作。</h2>
+<div class="modes" role="group" aria-label="选择演示">
+<button data-clip="projects" aria-pressed="true" data-description="切换项目，展开目录，找到上次停下来的步骤。">项目切换</button>
+<button data-clip="subtasks" aria-pressed="false" data-description="按 ⇧回车新增同级任务，拖动调整层级，用 ⇧Tab 减少缩进。">任务拆解</button>
+<button data-clip="attachments" aria-pressed="false" data-description="拖入文件，粘贴截图，直接在任务里预览 Markdown。">附件预览</button>
+</div>
+<div class="player"><video controls playsinline preload="metadata" aria-label="项目切换" src="assets/projects.mp4" poster="images/main-light.png">
+<track kind="captions" src="assets/projects.zh.vtt" srclang="zh-CN" label="中文" default>
+</video></div>
+<p id="caption" aria-live="polite">切换项目，展开目录，找到上次停下来的步骤。</p>
+</section>
+<aside><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M24 3 5 10v11q0 14 19 24 19-10 19-24V10Z"/><path d="m15 23 6 6 12-13"/></svg>
+<div><h3>你的资料留在自己的 Mac 上。</h3><p>无需账号或云服务。可在本机保留快照，也可将项目导出为 Markdown。</p></div></aside>
+<section id="faq"><h2>常见问题</h2>
+<details id="install"><summary>如何安装测试版？</summary><p>下载 ZIP 和<a href="https://github.com/haarlike/FocusDesk/releases/download/v0.9.1-beta/FocusDesk-0.9.1-beta-universal.zip.sha256">校验文件</a>，按<a href="https://github.com/haarlike/FocusDesk/blob/main/README.zh-CN.md#如果-macos-阻止打开-focusdesk">安装说明</a>校验、解压，再将 FocusDesk.app 拖入“应用程序”。升级前请先导出完整资料库 ZIP 并退出旧版。</p></details>
+<details><summary>首次打开被 macOS 拦截怎么办？</summary><p>此测试版使用临时签名，未经 Apple 公证。请先确认来源可信且校验通过。如果提示应用已损坏或包含恶意软件，请停止操作。 <a href="https://github.com/haarlike/FocusDesk/blob/main/README.zh-CN.md#如果-macos-阻止打开-focusdesk">查看首次打开步骤 ↗</a></p></details>
+<details><summary>FocusDesk 免费吗？</summary><p>免费，采用 MIT 开源许可，无需订阅或注册。</p></details>
+<details><summary>支持多设备同步吗？</summary><p>目前没有内置同步。可导出包含附件的完整 ZIP 迁移到另一台 Mac。备份未加密，请妥善保管。</p></details>
+<details><summary>如何反馈或参与贡献？</summary><p><a href="https://github.com/haarlike/FocusDesk/issues/new/choose">提交问题</a>时请使用示例数据。也可以阅读<a href="https://github.com/haarlike/FocusDesk/blob/main/CONTRIBUTING.md">贡献指南</a>。</p></details>
+</section>
+</main>
+<footer><nav><a class="brand" href="#top"><img width="36" height="36" src="images/icon.png" alt="">FocusDesk</a><a href="#demos">演示</a><a href="#faq">常见问题</a><a href="https://github.com/haarlike/FocusDesk">GitHub ↗</a><a class="lang" href="./" lang="en">English</a></nav></footer>
+</body>
+</html>

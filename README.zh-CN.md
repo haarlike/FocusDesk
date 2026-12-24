@@ -8,7 +8,7 @@ FocusDesk 是为独立开发者和自由职业者设计的 Mac 项目管理工�
 
 macOS 14 及以上 · SwiftUI · 无需账号 · 离线可用 · 八种界面语言
 
-[English](README.md) · **简体中文** · [使用手册](docs/guide.zh-CN.md) · [更新记录](CHANGELOG.md) · [参与开发](CONTRIBUTING.md)
+[官网与演示](https://haarlike.github.io/FocusDesk/zh.html) · [English](README.md) · **简体中文** · [使用手册](docs/guide.zh-CN.md) · [更新记录](CHANGELOG.md) · [参与开发](CONTRIBUTING.md)
 
 **[下载 Mac 版 · v0.9.1-beta（ZIP）](https://github.com/haarlike/FocusDesk/releases/download/v0.9.1-beta/FocusDesk-0.9.1-beta-universal.zip)** · [SHA-256 校验文件](https://github.com/haarlike/FocusDesk/releases/download/v0.9.1-beta/FocusDesk-0.9.1-beta-universal.zip.sha256) · [发布说明](https://github.com/haarlike/FocusDesk/releases/tag/v0.9.1-beta)
 

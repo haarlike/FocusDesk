@@ -8,7 +8,7 @@ FocusDesk is a native Mac app for solo developers and freelancers. Keep a bug re
 
 macOS 14+ · SwiftUI · No account required · Works offline · Eight languages
 
-**English** · [简体中文](README.zh-CN.md) · [Get started](#get-started) · [Changes](CHANGELOG.md) · [Contribute](CONTRIBUTING.md)
+[Website & demos](https://haarlike.github.io/FocusDesk/) · **English** · [简体中文](README.zh-CN.md) · [Get started](#get-started) · [Changes](CHANGELOG.md) · [Contribute](CONTRIBUTING.md)
 
 **[Download for Mac · v0.9.1-beta (ZIP)](https://github.com/haarlike/FocusDesk/releases/download/v0.9.1-beta/FocusDesk-0.9.1-beta-universal.zip)** · [SHA-256 file](https://github.com/haarlike/FocusDesk/releases/download/v0.9.1-beta/FocusDesk-0.9.1-beta-universal.zip.sha256) · [Release notes](https://github.com/haarlike/FocusDesk/releases/tag/v0.9.1-beta)
 

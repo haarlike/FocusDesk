@@ -58,3 +58,9 @@ The [macOS checks](../.github/workflows/ci.yml) workflow tests and builds a loca
 审查 PR 时，对比修改前后的行为，检查脚本、依赖和权限变化，记录通过的测试与未验证范围。新的提交需要重新检查。涉及存储时，要在独立资料库验证旧数据、导入导出和写入失败后的恢复。
 
 发布前核对版本号、提交、安装包、校验值和签名状态。工作流只构建候选包，正式发布需要单独操作。发现严重回归时，暂停分发受影响版本，在数据副本上验证恢复与修复步骤。
+
+## Product site
+
+GitHub Pages serves the static files in `main:/docs`. Keep personal drafts and real libraries outside this directory. Update both `index.html` and `zh.html` with each release, including the ZIP and checksum URLs. Verify the English and Chinese pages with a local HTTP server. Check light and dark themes, narrow widths, all three videos and the installation link.
+
+Run `./script/demo_media.sh` followed by `./script/site_media.sh` to regenerate the screenshot-based videos and Chinese screenshots on macOS with ffmpeg. Keep each MP4 with its English and Chinese WebVTT files. The landing page and social preview use a generated landscape. All app screenshots use example data. The 1280 × 640 social image lives at `assets/social.jpg`. Update the repository social preview separately in Settings.

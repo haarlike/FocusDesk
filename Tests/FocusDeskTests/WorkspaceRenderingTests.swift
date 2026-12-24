@@ -156,13 +156,37 @@ final class WorkspaceRenderingTests: XCTestCase {
         try await frame("dropped")
         desk.adjustIndent(true)
         XCTAssertNil(store.data.action(source.id)?.parent)
+        try await frame("notes")
         let file = home.appending(path: "Release notes.md")
-        try Data("# First release".utf8).write(to: file)
+        try Data(
+          "# Preview fix\n\nSave As now keeps keyboard focus in the filename field.\n\n## Regression checks\n\n- Select only the filename with ⌘A.\n- Check PNG and RTF attachments.\n- Close the preview and select tasks again."
+            .utf8
+        ).write(to: file)
         let imported = try await store.prepare(.file(file))
         desk.receive(imported, to: source.id)
         XCTAssertEqual(store.data.action(source.id)?.attachments, [imported])
         desk.selectedTask = source.id
         try await frame("attached")
+        if let destination {
+          let screenshot = URL(filePath: destination).appending(path: "main-light.png")
+          let image = try await store.prepare(.file(screenshot))
+          desk.receive(image, to: source.id)
+          try await frame("files")
+          store.replay(redo: false)
+          let preview = NSHostingView(
+            rootView:
+              AttachmentViewer(file: imported, store: store, files: [imported])
+              .environment(\.locale, Localization.locale)
+              .background(Color(nsColor: .windowBackgroundColor)))
+          preview.frame = CGRect(x: 160, y: 85, width: 680, height: 500)
+          window.contentView = preview
+          try await Task.sleep(for: .milliseconds(600))
+          let bitmap = try XCTUnwrap(preview.bitmapImageRepForCachingDisplay(in: preview.bounds))
+          preview.cacheDisplay(in: preview.bounds, to: bitmap)
+          let png = try XCTUnwrap(bitmap.representation(using: .png, properties: [:]))
+          try png.write(to: URL(filePath: destination).appending(path: "markdown.png"))
+          window.contentView = host
+        }
         store.replay(redo: false)
         XCTAssertTrue(store.data.action(source.id)?.attachments?.isEmpty ?? true)
         let tagged = library.actions[2]
@@ -218,6 +242,34 @@ final class WorkspaceRenderingTests: XCTestCase {
       try await render(language.rawValue, library: localized, state: state, width: 760)
       try await render(
         language.rawValue + "-dark", library: localized, state: state, dark: true, width: 760)
+    }
+    if destination != nil {
+      Localization.shared.language = .simplified
+      var chinese = Library(version: 2)
+      let id = try XCTUnwrap(chinese.addExample())
+      let state = WorkspaceState(selection: .project(id), selected: chinese.actions[1].id)
+      try await render("cn", library: chinese, state: state)
+      try await render("cn-dark", library: chinese, state: state, dark: true)
+      Localization.shared.language = .english
+      var multi = example
+      let other = Project(name: "Studio website", symbol: "globe")
+      multi.projects.append(other)
+      multi.actions.append(
+        Action(
+          title: "Review homepage on mobile", project: other.id, flag: true,
+          note: "Check the download link on a narrow screen."))
+      multi.actions.append(Action(title: "Publish the new portfolio", project: other.id))
+      try await render(
+        "studio", library: multi,
+        state: WorkspaceState(selection: .project(other.id), selected: multi.actions.last?.id))
+      try await render(
+        "patch", library: multi,
+        state: WorkspaceState(selection: .project(root), foldedFolders: [multi.projects[1].id]))
+      try await render("expanded", library: multi, state: normal)
+      try await render("resumed", library: multi, state: detail)
+      try await render(
+        "folder", library: multi,
+        state: WorkspaceState(selection: .project(multi.projects[1].id), selected: task.id))
     }
     var large = example
     large.actions += (0..<10000).map { Action(title: "Item \($0)", project: root) }

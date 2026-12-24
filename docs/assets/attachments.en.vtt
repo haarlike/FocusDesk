@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.000
+Select the release notes task.
+
+00:00:03.000 --> 00:00:06.000
+Drop a Markdown file on the task.
+
+00:00:06.000 --> 00:00:09.000
+Paste a screenshot with Command + V.
+
+00:00:09.000 --> 00:00:12.000
+Open the Markdown file to review the fix.
+
+00:00:12.000 --> 00:00:15.000
+Close the preview to return to your files.
